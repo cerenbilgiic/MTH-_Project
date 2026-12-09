@@ -10,7 +10,7 @@ Bu proje, web sayfalarının birbirine verdiği bağlantılardan yola çıkarak 
 | Modül | Dosyalar | Sorumlu |
 |---|---|---|
 | 1. Web grafikleri ve PageRank | `graph.py`, `pagerank.py` | Ceren Bilgiç (23YÖBİ1003) — Ekip Lideri |
-| 2. HITS (Hub & Authority) | `hits.py` | Şevval Türkkan (23YÖBİ1016) |
+| 2. HITS (Hub & Authority) | `hits.py`, `hits_experiments.py` | Şevval Türkkan (23YÖBİ1016) |
 | 3. Deneyler ve görselleştirme | `experiments.py`, `figures/` | Elif Ağıl (23YÖBİ1049) |
 
 ## Kurulum ve Çalıştırma
@@ -21,6 +21,7 @@ python3 -m pip install -r requirements.txt
 python3 pagerank.py      # PageRank sonuçları (normal, spider trap, dead end)
 python3 hits.py          # HITS hub/authority puanları ve PageRank karşılaştırması
 python3 experiments.py   # Tüm deneyler, grafikler figures/ klasörüne kaydedilir
+python3 hits_experiments.py  # HITS'in spider trap ve dead end karşısındaki davranışı
 ```
 
 ## Yöntem
@@ -41,6 +42,8 @@ r(t+1) = α · r(t) · M + (1 − α) / N
 | Spider Trap | Teleportation yokken tuzak puanın %100'ünü topluyor, α = 0.85 ile %61'e iniyor |
 | Dead End | Düzeltme yokken toplam puan 1.00'dan 0.44'e sızıyor, düzeltilince 1.00'da kalıyor |
 | PageRank vs HITS | Sıralamalar benzer. PageRank 24, HITS 23 iterasyonda yakınsıyor |
+| HITS ve spider trap | HITS tuzağa düşmüyor: en yüksek authority A'da (0.77), T2 ve T3 sıfır alıyor |
+| HITS ve dead end | Puan sızmıyor ama HITS sadece A ve E'ye puan veriyor, B, C, D sıfır alıyor |
 
 ### Grafikler
 
@@ -50,6 +53,7 @@ r(t+1) = α · r(t) · M + (1 − α) / N
 ![PageRank vs HITS](figures/4_pagerank_vs_hits.png)
 ![PageRank puan yakınsaması](figures/5_pagerank_puan_yakinsama.png)
 ![PageRank ve HITS yakınsama](figures/6_pagerank_hits_yakinsama.png)
+![HITS spider trap ve dead end](figures/7_hits_spider_trap_dead_end.png)
 
 ## Proje Yapısı
 
@@ -58,6 +62,7 @@ MTH_Project/
 ├── graph.py            # Örnek web grafikleri (komşuluk matrisi)
 ├── pagerank.py         # PageRank (power iteration + teleportation)
 ├── hits.py             # HITS (hub & authority)
+├── hits_experiments.py # HITS spider trap / dead end deneyi
 ├── experiments.py      # Deneyler ve grafik üretimi
 ├── figures/            # Deney grafikleri
 ├── requirements.txt
