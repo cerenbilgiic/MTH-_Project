@@ -18,7 +18,9 @@ from graph import normal_graph, spider_trap_graph, dead_end_graph, random_graph
 from pagerank import pagerank
 from hits import hits
 
-os.makedirs("figures", exist_ok=True)
+# Grafikler her zaman bu dosyanın yanındaki figures/ klasörüne kaydedilir (göreli yol)
+FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
+os.makedirs(FIG_DIR, exist_ok=True)
 plt.rcParams.update({"figure.dpi": 120, "axes.grid": True, "grid.alpha": 0.3})
 
 
@@ -41,7 +43,7 @@ def exp1_alpha_convergence():
         ax.legend()
     fig.suptitle("Sönümleme faktörünün yakınsama hızına etkisi")
     plt.tight_layout()
-    plt.savefig("figures/1_alpha_yakinsama.png")
+    plt.savefig(f"{FIG_DIR}/1_alpha_yakinsama.png")
     plt.close()
 
 
@@ -61,7 +63,7 @@ def exp2_spider_trap():
     plt.title("Spider Trap: T1–T3 tuzağı ve teleportation çözümü")
     plt.legend()
     plt.tight_layout()
-    plt.savefig("figures/2_spider_trap.png")
+    plt.savefig(f"{FIG_DIR}/2_spider_trap.png")
     plt.close()
 
     trap = [names.index(t) for t in ["T1", "T2", "T3"]]
@@ -86,7 +88,7 @@ def exp3_dead_end():
     plt.title("Dead End: toplam puanın sızması")
     plt.legend()
     plt.tight_layout()
-    plt.savefig("figures/3_dead_end.png")
+    plt.savefig(f"{FIG_DIR}/3_dead_end.png")
     plt.close()
 
     print("\nDeney 3 - Dead End (E sayfası çıkışsız)")
@@ -113,7 +115,7 @@ def exp4_pagerank_vs_hits():
     plt.title("PageRank ve HITS karşılaştırması")
     plt.legend()
     plt.tight_layout()
-    plt.savefig("figures/4_pagerank_vs_hits.png")
+    plt.savefig(f"{FIG_DIR}/4_pagerank_vs_hits.png")
     plt.close()
 
     # PageRank puanlarının iterasyonlar boyunca oturması
@@ -125,7 +127,7 @@ def exp4_pagerank_vs_hits():
     plt.title("PageRank puanlarının yakınsaması (α = 0.85)")
     plt.legend(fontsize=8, ncol=2)
     plt.tight_layout()
-    plt.savefig("figures/5_pagerank_puan_yakinsama.png")
+    plt.savefig(f"{FIG_DIR}/5_pagerank_puan_yakinsama.png")
     plt.close()
 
     # PageRank ve HITS yakınsama hızı
@@ -137,7 +139,7 @@ def exp4_pagerank_vs_hits():
     plt.title("PageRank ve HITS yakınsama hızı")
     plt.legend()
     plt.tight_layout()
-    plt.savefig("figures/6_pagerank_hits_yakinsama.png")
+    plt.savefig(f"{FIG_DIR}/6_pagerank_hits_yakinsama.png")
     plt.close()
 
     print("\nDeney 4 - PageRank vs HITS (normal grafik)")

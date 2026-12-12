@@ -13,15 +13,58 @@ Bu proje, web sayfalarının birbirine verdiği bağlantılardan yola çıkarak 
 | 2. HITS (Hub & Authority) | `hits.py`, `hits_experiments.py` | Şevval Türkkan (23YÖBİ1016) |
 | 3. Deneyler ve görselleştirme | `experiments.py`, `figures/` | Elif Ağıl (23YÖBİ1049) |
 
+## Gereksinimler
+
+- **Python 3.9 veya üzeri** (Python 3.9, 3.10, 3.11 ve 3.12 ile çalışır)
+- Python kütüphaneleri: `numpy`, `matplotlib` (sürümler `requirements.txt` dosyasında)
+- Harici sistem bağımlılığı, veri indirme adımı, ortam değişkeni veya API anahtarı **yoktur**. Tüm grafikler kod içinde sentetik olarak üretilir.
+
 ## Kurulum ve Çalıştırma
 
-```bash
-python3 -m pip install -r requirements.txt
+### 1. Depoyu klonlayın
 
-python3 pagerank.py      # PageRank sonuçları (normal, spider trap, dead end)
-python3 hits.py          # HITS hub/authority puanları ve PageRank karşılaştırması
-python3 experiments.py   # Tüm deneyler, grafikler figures/ klasörüne kaydedilir
-python3 hits_experiments.py  # HITS'in spider trap ve dead end karşısındaki davranışı
+```bash
+git clone https://github.com/cerenbilgiic/MTH-_Project.git
+cd MTH-_Project
+```
+
+### 2. Sanal ortam oluşturun ve etkinleştirin
+
+macOS / Linux:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+Windows:
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+### 3. Bağımlılıkları kurun
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Projeyi çalıştırın (ana komut)
+
+```bash
+python main.py
+```
+
+Bu komut tüm modülleri sırayla çalıştırır: PageRank sonuçlarını, HITS puanlarını ve dört deneyin sonuçlarını terminale yazdırır. Yedi deney grafiğini `figures/` klasörüne kaydeder. Çalışma birkaç saniye sürer.
+
+### Modülleri tek tek çalıştırmak (isteğe bağlı)
+
+```bash
+python pagerank.py          # Modül 1: PageRank (normal, spider trap, dead end)
+python hits.py              # Modül 2: HITS hub/authority ve PageRank karşılaştırması
+python hits_experiments.py  # Modül 2: HITS'in spider trap ve dead end davranışı
+python experiments.py       # Modül 3: Tüm deneyler ve grafikler
 ```
 
 ## Yöntem
@@ -31,6 +74,8 @@ python3 hits_experiments.py  # HITS'in spider trap ve dead end karşısındaki d
 ```
 r(t+1) = α · r(t) · M + (1 − α) / N
 ```
+
+Çıkış linki olmayan sayfaların (dead end) satırı tüm sayfalara eşit olasılıkla dağıtılır. Durma eşiği: iki adım arasındaki L1 farkı < 10⁻⁸.
 
 **HITS:** Her sayfaya iki puan verilir. Authority sayfanın iyi bir kaynak olup olmadığını, hub iyi kaynaklara link verip vermediğini ölçer. Her adımda `a = Aᵀ·h`, `h = A·a` güncellemesi yapılır ve iki vektör de birim norma (L2 = 1) bölünür.
 
@@ -58,13 +103,15 @@ r(t+1) = α · r(t) · M + (1 − α) / N
 ## Proje Yapısı
 
 ```
-MTH_Project/
+MTH-_Project/
+├── main.py             # Ana çalıştırma dosyası (tüm modüller)
 ├── graph.py            # Örnek web grafikleri (komşuluk matrisi)
 ├── pagerank.py         # PageRank (power iteration + teleportation)
 ├── hits.py             # HITS (hub & authority)
 ├── hits_experiments.py # HITS spider trap / dead end deneyi
 ├── experiments.py      # Deneyler ve grafik üretimi
-├── figures/            # Deney grafikleri
-├── requirements.txt
+├── figures/            # Deney grafikleri (main.py ile yeniden üretilir)
+├── requirements.txt    # Python bağımlılıkları
+├── .gitignore
 └── README.md
 ```

@@ -15,7 +15,9 @@ from graph import spider_trap_graph, dead_end_graph
 from pagerank import pagerank
 from hits import hits
 
-os.makedirs("figures", exist_ok=True)
+# Grafikler her zaman bu dosyanın yanındaki figures/ klasörüne kaydedilir (göreli yol)
+FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
+os.makedirs(FIG_DIR, exist_ok=True)
 
 
 def compare(A, names, title):
@@ -45,7 +47,8 @@ def plot(ax, names, pr_bad, pr_ok, auth, title):
     ax.grid(axis="y", alpha=0.3)
 
 
-if __name__ == "__main__":
+def run():
+    """Deneyi çalıştırır ve figures/7_hits_spider_trap_dead_end.png grafiğini üretir."""
     A1, n1 = spider_trap_graph()
     r1 = compare(A1, n1, "Spider trap grafiği")
     A2, n2 = dead_end_graph()
@@ -58,5 +61,9 @@ if __name__ == "__main__":
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=10)
     plt.tight_layout(rect=(0, 0.07, 1, 1))
-    plt.savefig("figures/7_hits_spider_trap_dead_end.png", dpi=120)
+    plt.savefig(f"{FIG_DIR}/7_hits_spider_trap_dead_end.png", dpi=120)
     print("\nGrafik kaydedildi: figures/7_hits_spider_trap_dead_end.png")
+
+
+if __name__ == "__main__":
+    run()
