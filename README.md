@@ -16,7 +16,7 @@ Bu proje, web sayfalarının birbirine verdiği bağlantılardan yola çıkarak 
 ## Gereksinimler
 
 - **Python 3.9 veya üzeri** (Python 3.9, 3.10, 3.11 ve 3.12 ile çalışır)
-- Python kütüphaneleri: `numpy`, `matplotlib` (sürümler `requirements.txt` dosyasında)
+- Python kütüphaneleri: `numpy`, `matplotlib`, `streamlit` (sürümler `requirements.txt` dosyasında)
 - Harici sistem bağımlılığı, veri indirme adımı, ortam değişkeni veya API anahtarı **yoktur**. Tüm grafikler kod içinde sentetik olarak üretilir.
 
 ## Kurulum ve Çalıştırma
@@ -57,6 +57,14 @@ python main.py
 ```
 
 Bu komut tüm modülleri sırayla çalıştırır: PageRank sonuçlarını, HITS puanlarını ve dört deneyin sonuçlarını terminale yazdırır. Yedi deney grafiğini `figures/` klasörüne kaydeder. Çalışma birkaç saniye sürer.
+
+### 5. Etkileşimli arayüzü açın
+
+```bash
+streamlit run app.py
+```
+
+Tarayıcıda `http://localhost:8501` adresinde bir arayüz açılır. Kenar çubuğundan hazır grafiklerden birini seçebilir ya da linkleri (`A B` biçiminde) yazarak kendi grafiğinizi oluşturabilirsiniz. α kaydırıcısı ve dead end düzeltmesi değiştirildiğinde PageRank, HITS ve yakınsama grafikleri anında yeniden hesaplanır. Kapatmak için terminalde `Ctrl + C` tuşlarına basın.
 
 ### Modülleri tek tek çalıştırmak (isteğe bağlı)
 
@@ -105,6 +113,7 @@ r(t+1) = α · r(t) · M + (1 − α) / N
 ```
 MTH-_Project/
 ├── main.py             # Ana çalıştırma dosyası (tüm modüller)
+├── app.py              # Etkileşimli Streamlit arayüzü
 ├── graph.py            # Örnek web grafikleri (komşuluk matrisi)
 ├── pagerank.py         # PageRank (power iteration + teleportation)
 ├── hits.py             # HITS (hub & authority)
