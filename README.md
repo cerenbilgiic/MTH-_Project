@@ -3,6 +3,8 @@
 **Ders:** Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği — Proje 4.3
 **Kategori:** Anlamsal Arama ve Bağlantı Analizi
 
+**🔗 Canlı demo (kurulum gerektirmez):** https://mth-project-vxg2al23zjomywz2hxdpmp.streamlit.app/
+
 Bu proje, web sayfalarının birbirine verdiği bağlantılardan yola çıkarak sayfaların önemini ölçen **PageRank** ve **HITS** algoritmalarını Python ve NumPy ile sıfırdan uygulayan bir link analizi simülatörüdür. Spider Trap ve Dead End sorunlarının PageRank'i nasıl bozduğu ve sönümleme faktörünün (α) yakınsama hızına etkisi deneylerle gösterilmiştir.
 
 ## Ekip ve Modüller
@@ -64,7 +66,7 @@ Bu komut tüm modülleri sırayla çalıştırır: PageRank sonuçlarını, HITS
 streamlit run app.py
 ```
 
-Tarayıcıda `http://localhost:8501` adresinde bir arayüz açılır. Kenar çubuğundan hazır grafiklerden birini seçebilir ya da linkleri (`A B` biçiminde) yazarak kendi grafiğinizi oluşturabilirsiniz. α kaydırıcısı ve dead end düzeltmesi değiştirildiğinde PageRank, HITS ve yakınsama grafikleri anında yeniden hesaplanır. Kapatmak için terminalde `Ctrl + C` tuşlarına basın.
+Tarayıcıda `http://localhost:8501` adresinde bir arayüz açılır. Aynı arayüz kurulum yapmadan çevrimiçi olarak da açılabilir: https://mth-project-vxg2al23zjomywz2hxdpmp.streamlit.app/ (uygulama bir süre kullanılmazsa uyku moduna geçer, açılış ekranındaki butonla birkaç saniyede uyanır). Kenar çubuğundan hazır grafiklerden birini seçebilir ya da linkleri (`A B` biçiminde) yazarak kendi grafiğinizi oluşturabilirsiniz. α kaydırıcısı ve dead end düzeltmesi değiştirildiğinde PageRank, HITS ve yakınsama grafikleri anında yeniden hesaplanır. Kapatmak için terminalde `Ctrl + C` tuşlarına basın.
 
 ### Modülleri tek tek çalıştırmak (isteğe bağlı)
 
